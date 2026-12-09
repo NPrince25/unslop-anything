@@ -10430,6 +10430,20 @@ test("hover-only catches Vue, Svelte and Angular mouseenter handlers (issue #515
   assert.deepStrictEqual(lines('<div @mouseenter="show = true">?</div>\n', "Tip.vue", "web"), []);
 });
 
+test("hover-only catches Angular HostListener and DOM addEventListener event strings (issue #1090)", () => {
+  const lines = (src, file, kind = "mobile") => scanSource(src, file, { kind }).filter((f) => f.rule === "hover-only").map((f) => f.line);
+  for (const event of ["mouseenter", "mouseover", "pointerenter", "pointerover"]) {
+    for (const quote of ['"', "'"]) {
+      assert.deepStrictEqual(lines("@HostListener(" + quote + event + quote + ") show() {}\n", "tooltip.directive.ts"), [1], event);
+      assert.deepStrictEqual(lines("element.addEventListener(" + quote + event + quote + ", showActions);\n", "tooltip.ts"), [1], event);
+    }
+  }
+  assert.deepStrictEqual(lines('@HostListener("click") show() {}\n', "tooltip.directive.ts"), []);
+  assert.deepStrictEqual(lines("element.addEventListener('mouseleave', hideActions);\n", "tooltip.ts"), []);
+  assert.deepStrictEqual(lines('@HostListener("mouseenter") show() {}\n', "tooltip.directive.ts", "web"), []);
+  assert.deepStrictEqual(lines('@media (hover: hover) { .tip:hover { opacity: 1 } }\n', "styles.css"), []);
+});
+
 test("hover-only catches pointerenter and pointerover handlers (issue #562)", () => {
   const lines = (src, file, kind = "mobile") => scanSource(src, file, { kind }).filter((f) => f.rule === "hover-only").map((f) => f.line);
   for (const [src, file] of [
