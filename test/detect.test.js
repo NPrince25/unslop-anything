@@ -10438,6 +10438,7 @@ test("hover-only catches Angular HostListener and DOM addEventListener event str
       assert.deepStrictEqual(lines("element.addEventListener(" + quote + event + quote + ", showActions);\n", "tooltip.ts"), [1], event);
     }
   }
+  assert.deepStrictEqual(lines('element.addEventListener("pointerover" + ":custom", onCustom);\n', "tooltip.ts"), []);
   assert.deepStrictEqual(lines('@HostListener("click") show() {}\n', "tooltip.directive.ts"), []);
   assert.deepStrictEqual(lines("element.addEventListener('mouseleave', hideActions);\n", "tooltip.ts"), []);
   assert.deepStrictEqual(lines('@HostListener("mouseenter") show() {}\n', "tooltip.directive.ts", "web"), []);
