@@ -4400,7 +4400,7 @@ const rules = [
       // Issue #515: also Vue @mouseenter, Svelte on:mouseenter / onmouseenter, Angular (mouseenter).
       // Issue #562: and their Pointer Events twins, onPointerEnter, @pointerenter, (pointerover) and so on.
       // Issue #1090: also Angular @HostListener(...) and DOM addEventListener(...) event-name strings.
-      const found = [...matches(/\bonHoverIn\b|\bon(?:[Mm]ouse|[Pp]ointer)(?:[Ee]nter|[Oo]ver)\b|[@:](?:mouse|pointer)(?:enter|over)\b|\((?:mouse|pointer)(?:enter|over)\)|@HostListener\s*\(\s*["'](?:mouse|pointer)(?:enter|over)["']|\.addEventListener\s*\(\s*["'](?:mouse|pointer)(?:enter|over)["']|:hover\b/, code)].map((m) => m.index);
+      const found = [...matches(/\bonHoverIn\b|\bon(?:[Mm]ouse|[Pp]ointer)(?:[Ee]nter|[Oo]ver)\b|[@:](?:mouse|pointer)(?:enter|over)\b|\((?:mouse|pointer)(?:enter|over)\)|@HostListener\s*\(\s*["'](?:mouse|pointer)(?:enter|over)["']|\.addEventListener\s*\(\s*["'](?:mouse|pointer)(?:enter|over)["'](?=\s*[,)]|:hover\b/, code)].map((m) => m.index);
       const hidden = /(?:^|\s)(?:opacity-0|hidden|invisible)(?=\s|$)/;
       const revealed = /(?:^|\s)(?:(?:group|peer)-)?hover(?:\/[\w-]+)?:(?:opacity-100|block|flex|visible)(?=\s|$)/;
       for (const m of matches(/\b(?:className|class)\s*=\s*(?:"([^"]*)"|'([^']*)')/, code)) {
